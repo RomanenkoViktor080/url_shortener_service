@@ -16,6 +16,9 @@ public interface HashRepository extends JpaRepository<Hash, String> {
             """)
     List<Long> getUniqueNumbers(int range);
 
+    @Query(nativeQuery = true, value = "SELECT nextval('unique_number_seq')")
+    Long getUniqueNumber();
+
     @Query(nativeQuery = true,
             value = """
                     DELETE FROM hash

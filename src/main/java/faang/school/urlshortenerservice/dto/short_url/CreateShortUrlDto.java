@@ -9,7 +9,10 @@ import org.hibernate.validator.constraints.URL;
 public record CreateShortUrlDto(
         @NotBlank(message = "URL is required")
         @URL(message = "Must be a valid URL")
-        @Schema(description = "Target URL to generate a short link for (must start with http/https)")
+        @Schema(
+                description = "Target URL to generate a short link for (must start with http/https)",
+                example = "http://localhost:8080/test"
+        )
         String url
 ) {
 }

@@ -23,7 +23,7 @@ public class HashGeneratorImpl implements HashGenerator {
 
     @Override
     @Transactional
-    public List<String> generateBatch() {
+    public List<String> generateHashBatch() {
         List<Long> uniqueNumbers = repository.getUniqueNumbers(quantity);
         List<String> hashes = encoder
                 .encode(uniqueNumbers);
@@ -36,10 +36,15 @@ public class HashGeneratorImpl implements HashGenerator {
     }
 
     @Override
+    public String generateHash() {
+        return encoder.encode(repository.getUniqueNumber());
+    }
+
+    @Override
     @Transactional
     @Async("hashGeneratorExecutorService")
-    public CompletableFuture<List<String>> generateBatchAsync() {
-        List<String> hashes = generateBatch();
+    public CompletableFuture<List<String>> generateHashBatchAsync() {
+        List<String> hashes = generateHashBatch();
         return CompletableFuture.completedFuture(hashes);
     }
 }

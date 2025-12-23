@@ -4,4 +4,6 @@ import java.util.List;
 
 public interface Encoder {
     List<String> encode(List<Long> numbers);
+
+    String encode(Long number);
 }

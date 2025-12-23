@@ -16,21 +16,29 @@ public class Base62Encoder implements Encoder {
         List<String> hashes = new ArrayList<>();
 
         numbers.forEach(number -> {
-            if (number < 0) {
-                log.error("Number must be non-negative, number: {}, data: {}", number, numbers);
-                throw new IllegalArgumentException("Number must be non-negative");
-            }
-
-            StringBuilder base62 = new StringBuilder();
-            while (number > 0) {
-                int remainder = (int) (number % BASE_62.length());
-                base62.append(BASE_62.charAt(remainder));
-                number /= BASE_62.length();
-            }
-            hashes.add(base62.toString());
+            hashes.add(encodeToBase62(number));
         });
 
         return hashes;
     }
 
+    @Override
+    public String encode(Long number) {
+        return encodeToBase62(number);
+    }
+
+    private String encodeToBase62(Long number) {
+        if (number < 0) {
+            log.error("Number must be non-negative, number: {}", number);
+            throw new IllegalArgumentException("Number must be non-negative");
+        }
+
+        StringBuilder base62 = new StringBuilder();
+        while (number > 0) {
+            int remainder = (int) (number % BASE_62.length());
+            base62.append(BASE_62.charAt(remainder));
+            number /= BASE_62.length();
+        }
+        return base62.toString();
+    }
 }

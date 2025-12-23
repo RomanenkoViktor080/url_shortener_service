@@ -38,7 +38,7 @@ public class HashGeneratorImplTest {
     }
 
     @Test
-    public void testGenerateBatchFromExistsNumbers() {
+    public void testGenerateHashHashBatchFromExistsNumbers() {
         ArrayList<Long> list = new ArrayList<>(List.of(1L));
         ArrayList<String> hashes = new ArrayList<>(List.of("1"));
         when(repository.getUniqueNumbers(QUANTITY))
@@ -46,7 +46,7 @@ public class HashGeneratorImplTest {
         when(encoder.encode(list))
                 .thenReturn(hashes);
 
-        generator.generateBatch();
+        generator.generateHashBatch();
 
         verify(repository).getUniqueNumbers(anyInt());
         verify(encoder).encode(list);
@@ -54,7 +54,7 @@ public class HashGeneratorImplTest {
     }
 
     @Test
-    public void testGenerateBatchFromEmptyList() {
+    public void testGenerateHashHashBatchFromEmptyList() {
         ArrayList<Long> list = new ArrayList<>();
         ArrayList<String> hashes = new ArrayList<>();
         when(repository.getUniqueNumbers(QUANTITY))
@@ -62,7 +62,7 @@ public class HashGeneratorImplTest {
         when(encoder.encode(list))
                 .thenReturn(hashes);
 
-        generator.generateBatch();
+        generator.generateHashBatch();
 
         verify(repository).getUniqueNumbers(anyInt());
         verify(encoder).encode(list);

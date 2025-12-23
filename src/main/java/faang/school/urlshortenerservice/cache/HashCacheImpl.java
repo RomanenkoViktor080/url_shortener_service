@@ -35,7 +35,7 @@ public class HashCacheImpl implements HashCache {
 
     @PostConstruct
     public void init() {
-        List<String> hashes = generator.generateBatch();
+        List<String> hashes = generator.generateHashBatch();
         cache.addAll(hashes.subList(0, Math.min(cacheCapacity, hashes.size())));
     }
 
@@ -48,7 +48,7 @@ public class HashCacheImpl implements HashCache {
                 List<String> hashBatch = hashRepository.getHashBatch(fetchSize);
                 cache.addAll(hashBatch);
                 if (hashBatch.size() < fetchSize) {
-                    generator.generateBatch();
+                    generator.generateHashBatch();
                 }
             }, executor).whenComplete((res, ex) -> {
                 isFilling.set(false);
@@ -57,7 +57,11 @@ public class HashCacheImpl implements HashCache {
                 }
             });
         }
-        return cache.poll();
+        String hash = cache.poll();
+        if (hash == null || hash.isBlank()) {
+            hash = generator.generateHash();
+        }
+        return hash;
     }
 
     private boolean isBelowLimit() {

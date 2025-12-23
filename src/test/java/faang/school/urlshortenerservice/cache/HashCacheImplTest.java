@@ -61,7 +61,7 @@ public class HashCacheImplTest {
         verify(cache, times(1)).poll();
         verify(hashRepository, never()).getHashBatch(anyInt());
         verify(cache, never()).addAll(anyList());
-        verify(generator, never()).generateBatch();
+        verify(generator, never()).generateHashBatch();
     }
 
     @Test
@@ -77,7 +77,7 @@ public class HashCacheImplTest {
         verify(cache, times(1)).poll();
         verify(hashRepository, never()).getHashBatch(anyInt());
         verify(cache, never()).addAll(anyList());
-        verify(generator, never()).generateBatch();
+        verify(generator, never()).generateHashBatch();
     }
 
     @Test
@@ -96,7 +96,7 @@ public class HashCacheImplTest {
         verify(cache, times(1)).poll();
         verify(hashRepository, times(1)).getHashBatch(anyInt());
         verify(cache, times(1)).addAll(anyList());
-        verify(generator, never()).generateBatch();
+        verify(generator, never()).generateHashBatch();
     }
 
     @Test
@@ -115,7 +115,7 @@ public class HashCacheImplTest {
         verify(cache, times(1)).poll();
         verify(hashRepository, times(1)).getHashBatch(anyInt());
         verify(cache, times(1)).addAll(anyList());
-        verify(generator, times(1)).generateBatch();
+        verify(generator, times(1)).generateHashBatch();
     }
 
     private void initSerialExecutor() {
